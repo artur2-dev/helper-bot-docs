@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helper Bot - Документация и Условия</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5865f2;
+            --primary-dark: #4752c4;
+            --secondary: #57f287;
+            --secondary-dark: #43b581;
+            --bg-dark: #1e1f29;
+            --bg-card: #2a2b36;
+            --bg-card-light: #343540;
+            --text-primary: #ffffff;
+            --text-secondary: #b9bbbe;
+            --accent: #eb459e;
+            --warning: #ed4245;
+            --warning-dark: #c63639;
+            --gradient: linear-gradient(135deg, #5865f2 0%, #eb459e 100%);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-light: 0 4px 16px rgba(0, 0, 0, 0.2);
+            --radius: 16px;
+            --radius-small: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 15% 50%, rgba(88, 101, 242, 0.1) 0%, transparent 25%), radial-gradient(circle at 85% 30%, rgba(235, 69, 158, 0.1) 0%, transparent 25%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Header & Hero */
+        header {
+            text-align: center;
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+        
+        /* Important Links Section */
+        .important-links {
+            margin: 40px 0 60px;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title i {
+            color: var(--secondary);
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .link-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 30px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+        
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .link-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .link-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: var(--radius-small);
+            padding: 16px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95rem;
+            border-left: 4px solid var(--primary);
+            margin-top: 15px;
+            word-break: break-all;
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            margin: 50px 0;
+        }
+        
+        .section-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .section-card h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-card h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 25px 0 12px;
+            color: var(--secondary);
+        }
+        
+        .section-card p {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+        
+        .section-card ul, .section-card ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+        
+        .section-card li {
+            margin-bottom: 8px;
+            padding-left: 8px;
+        }
+        
+        .highlight {
+            background: rgba(87, 242, 135, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 0 var(--radius-small) var(--radius-small) 0;
+            margin: 20px 0;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-card {
+                padding: 25px;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-bg"></div>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h1>Helper Bot</h1>
+                <p class="subtitle">Официальная документация Discord бота • Условия использования и политика конфиденциальности</p>
+            </div>
+        </header>
+        
+        <section class="important-links fade-in">
+            <h2 class="section-title"><i class="fas fa-exclamation-circle"></i> Важные ссылки для Discord Developer Portal</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 25px;">Скопируйте эти ссылки для заполнения полей в разделе General Information вашего приложения Discord</p>
+            
+            <div class="links-grid">
+                <div class="link-card">
+                    <h3><i class="fas fa-file-contract"></i> Terms of Service URL</h3>
+                    <p>Используйте эту ссылку для поля Terms of Service URL:</p>
+                    <div class="code-block">
+                        https://ваш-username.github.io/helper-bot#terms
+                        <button class="copy-btn" onclick="copyToClipboard(this, 'https://ваш-username.github.io/helper-bot#terms')">
+                            <i class="far fa-copy"></i> Копировать
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="link-card">
+                    <h3><i class="fas fa-shield-alt"></i> Privacy Policy URL</h3>
+                    <p>Используйте эту ссылку для поля Privacy Policy URL:</p>
+                    <div class="code-block">
+                        https://ваш-username.github.io/helper-bot#privacy
+                        <button class="copy-btn" onclick="copyToClipboard(this, 'https://ваш-username.github.io/helper-bot#privacy')">
+                            <i class="far fa-copy"></i> Копировать
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight fade-in">
+                <h3><i class="fas fa-lightbulb"></i> Совет</h3>
+                <p>После публикации этой страницы на GitHub Pages, замените <code>ваш-username</code> в ссылках выше на ваше фактическое имя пользователя GitHub.</p>
+            </div>
+        </section>
+        
+        <div class="content-section">
+            <!-- Terms of Service -->
+            <div class="section-card fade-in" id="terms">
+                <h2><i class="fas fa-gavel"></i> Пользовательское соглашение (Terms of Service)</h2>
+                <p><strong>Последнее обновление:</strong> 2024 г.</p>
+                
+                <h3>1. Принятие условий</h3>
+                <p>Используя Helper Bot ("Бот"), вы подтверждаете, что прочитали, поняли и соглашаетесь соблюдать настоящее Пользовательское соглашение. Если вы не согласны с какими-либо условиями, вы не должны использовать Бота.</p>
+                
+                <h3>2. Описание услуг</h3>
+                <p>Helper Bot предоставляет различные функциональные возможности для Discord серверов, включая:</p>
+                <ul>
+                    <li><strong>Модерация:</strong> Автоматическое управление контентом и пользователями</li>
+                    <li><strong>Утилиты:</strong> Полезные команды для администрирования сервера</li>
+                    <li><strong>Развлечения:</strong> Игровые и социальные функции</li>
+                    <li><strong>Управление ролями:</strong> Система автоматического назначения и управления ролями</li>
+                    <li><strong>Логирование:</strong> Запись действий на сервере</li>
+                </ul>
+                
+                <h3>3. Обязанности пользователя</h3>
+                <p>Вы обязуетесь использовать Бота исключительно в законных целях и в соответствии с <a href="https://discord.com/terms" style="color: var(--primary);">Пользовательским соглашением Discord</a> и <a href="https://discord.com/guidelines" style="color: var(--primary);">Правилами сообщества Discord</a>.</p>
+                
+                <h3>4. Ограничение ответственности</h3>
+                <p>Бот предоставляется "как есть" без каких-либо гарантий. Мы не несем ответственности за любые прямые или косвенные убытки, возникшие в результате использования или невозможности использования Бота.</p>
+                
+                <h3>5. Изменения в условиях</h3>
+                <p>Мы оставляем за собой право изменять настоящее соглашение в любое время. Продолжение использования Бота после публикации изменений означает ваше согласие с обновленными условиями.</p>
+                
+                <h3>6. Контакты</h3>
+                <p>По всем вопросам, касающимся настоящего соглашения, обращайтесь: <strong>your-email@example.com</strong></p>
+            </div>
+            
+            <!-- Privacy Policy -->
+            <div class="section-card fade-in" id="privacy">
+                <h2><i class="fas fa-user-shield"></i> Политика конфиденциальности (Privacy Policy)</h2>
+                <p><strong>Последнее обновление:</strong> 2024 г.</p>
+                
+                <h3>1. Собираемые данные</h3>
+                <p>Мы собираем минимально необходимый объем данных для функционирования Бота:</p>
+                <ul>
+                    <li><strong>Идентификаторы:</strong> ID пользователя, сервера, каналов и сообщений</li>
+                    <li><strong>Контент:</strong> Содержание сообщений, к которым обращаются команды Бота</li>
+                    <li><strong>Настройки:</strong> Конфигурации сервера и пользовательские предпочтения</li>
+                    <li><strong>Метаданные:</strong> Временные метки, информация об использовании команд</li>
+                </ul>
+                
+                <h3>2. Использование данных</h3>
+                <p>Собранные данные используются исключительно для:</p>
+                <ul>
+                    <li>Обеспечения работы команд и функций Бота</li>
+                    <li>Хранения настроек сервера и пользователей</li>
+                    <li>Улучшения производительности и функциональности</li>
+                    <li>Обеспечения безопасности и предотвращения злоупотреблений</li>
+                </ul>
+                
+                <h3>3. Хранение и защита данных</h3>
+                <p>Все данные хранятся на защищенных серверах с использованием современных мер безопасности. Мы не передаем данные третьим лицам, за исключением случаев, предусмотренных законом.</p>
+                
+                <h3>4. Права пользователей</h3>
+                <p>Вы имеете право:</p>
+                <ul>
+                    <li>Запросить информацию о хранящихся данных</li>
+                    <li>Потребовать исправления неточных данных</li>
+                    <li>Запросить удаление ваших данных (право на забвение)</li>
+                    <li>Отозвать согласие на обработку данных</li>
+                </ul>
+                <p>Для реализации этих прав обращайтесь: <strong>your-email@example.com</strong></p>
+                
+                <h3>5. Изменения в политике</h3>
+                <p>Мы периодически пересматриваем и обновляем настоящую политику конфиденциальности. Актуальная версия всегда доступна на этой странице.</p>
+            </div>
+            
+            <!-- Install Link Instructions -->
+            <div class="section-card fade-in">
+                <h2><i class="fas fa-download"></i> Install Link (Ссылка для установки)</h2>
+                <p>Чтобы получить ссылку для установки бота на ваш Discord сервер:</p>
+                <ol>
+                    <li>Перейдите в <a href="https://discord.com/developers/applications" style="color: var(--primary);">Discord Developer Portal</a></li>
+                    <li>Выберите ваше приложение (Helper Bot)</li>
+                    <li>В боковом меню выберите раздел <strong>OAuth2</strong> → <strong>URL Generator</strong></li>
+                    <li>В разделе <strong>Scopes</strong> выберите: <code>bot</code> и <code>applications.commands</code></li>
+                    <li>В разделе <strong>Bot Permissions</strong> выберите необходимые права для вашего бота</li>
+                    <li>Скопируйте сгенерированную ссылку в нижней части страницы</li>
+                    <li>Вернитесь в раздел <strong>General Information</strong> и вставьте ссылку в поле <strong>Install Link</strong></li>
+                </ol>
+                
+                <div class="highlight" style="margin-top: 25px;">
+                    <h3><i class="fas fa-info-circle"></i> Рекомендуемые права бота</h3>
+                    <p>Для полной функциональности Helper Bot рекомендуется предоставить следующие права: <code>Read Messages</code>, <code>Send Messages</code>, <code>Manage Messages</code>, <code>Kick Members</code>, <code>Ban Members</code>, <code>Manage Roles</code>, <code>Read Message History</code>.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="fade-in">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Helper Bot</h3>
+                <p>Многофункциональный Discord бот для модерации, утилит и развлечений</p>
+                
+                <div class="footer-links">
+                    <a href="#terms"><i class="fas fa-file-contract"></i> Пользовательское соглашение</a>
+                    <a href="#privacy"><i class="fas fa-shield-alt"></i> Политика конфиденциальности</a>
+                    <a href="mailto:your-email@example.com"><i class="fas fa-envelope"></i> Контакты</a>
+                </div>
+                
+                <p class="copyright">Helper Bot © 2024 | Все права защищены</p>
+                <p class="copyright" style="font-size: 0.8rem; margin-top: 5px;">Этот сайт размещен на GitHub Pages</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Копирование в буфер обмена
+        function copyToClipboard(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Скопировано!';
+                button.style.background = 'var(--secondary)';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.style.background = '';
+                }, 2000);
+            });
+        }
+        
+        // Анимация появления при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        
+        // Плавная прокрутка для якорей
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
